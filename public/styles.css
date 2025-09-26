@@ -1,0 +1,83 @@
+/* styles.css - élégant, responsive, background image + decorative flag reveal */
+
+:root{
+  --bg-dark: #03121a;
+  --card:#081923;
+  --accent:#ff6b6b;
+  --accent-2:#00e5ff;
+  --muted:#b6c6cf;
+  --glass: rgba(255,255,255,0.03);
+}
+
+/* full-page background image (place public/assets/bg.jpg) */
+html,body{height:100%;margin:0;font-family:Inter,system-ui,Arial;background:linear-gradient(180deg,var(--bg-dark),#04202a);color:#e9f5f7}
+#bg-overlay{
+  position:fixed;inset:0;background-image:url('/palestine.jpg');background-size:cover;background-position:center;opacity:.18;filter:grayscale(.05) contrast(1.05);
+  z-index:0;
+}
+
+/* header */
+.site-header{position:relative;z-index:2;padding:48px 20px 12px;text-align:center}
+.header-inner{max-width:1100px;margin:0 auto}
+.title{font-family:'Playfair Display',serif;font-size:2.6rem;margin:6px 0 0;color:#fff;letter-spacing:.6px;text-shadow:0 6px 20px rgba(2,8,12,.6)}
+.subtitle{color:var(--muted);margin-top:8px;font-weight:300}
+
+/* top badges */
+.badges{display:flex;justify-content:center;gap:18px;margin-bottom:12px}
+.badge{padding:8px 14px;border-radius:999px;font-weight:700;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+.badge.left{background:linear-gradient(90deg,#e83a3a,#ff8a66);color:#fff}
+.badge.right{background:linear-gradient(90deg,#00bcd4,#5affd6);color:#012427}
+
+/* layout */
+.main{display:grid;grid-template-columns:2fr 1fr;gap:28px;max-width:1100px;margin:28px auto;padding:0 20px;position:relative;z-index:2}
+.card{background:linear-gradient(180deg,var(--glass),rgba(255,255,255,0.02));padding:20px;border-radius:14px;box-shadow:0 8px 30px rgba(2,8,12,.6);backdrop-filter: blur(6px);color:#eaf7fb}
+.content-card h2{font-family:'Montserrat',sans-serif;margin-top:0}
+.content-card p{color:var(--muted);line-height:1.6}
+
+/* challenge card */
+.challenge-card{display:flex;flex-direction:column;align-items:stretch;gap:12px;min-height:260px;justify-content:flex-start}
+#wandering-area{position:relative;height:160px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));overflow:hidden;border:1px solid rgba(255,255,255,0.03)}
+.ctf-btn{position:absolute;padding:10px 16px;border-radius:999px;border:2px solid rgba(255,255,255,0.06);background:linear-gradient(90deg,#0fffbf33,#00aaff22);color:#e9fefe;font-weight:700;cursor:pointer;backdrop-filter: blur(6px);transition:transform .12s, box-shadow .12s}
+.ctf-btn:active{transform:scale(.98);}
+
+/* flag container (initially hidden) */
+#flag-container{min-height:110px;display:flex;align-items:center;justify-content:center;position:relative;overflow:visible}
+.flag-hidden{opacity:0;pointer-events:none;transition:opacity .6s ease}
+.flag-visible{opacity:1;pointer-events:auto;transition:opacity .6s ease}
+
+/* flag card style when revealed */
+.flag-card{
+  background:linear-gradient(90deg,#021e23,#062b31);
+  border-radius:12px;padding:18px 22px;color:#fff;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.6);
+  transform-origin:center;
+  animation:popIn .6s cubic-bezier(.2,.9,.3,1);
+}
+.flag-text{font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.15rem;letter-spacing:.6px}
+.flag-sub{color:var(--muted);font-size:.9rem;margin-top:6px}
+
+/* garland/confetti decorative */
+.garlands{position:absolute;inset: -30px -20px auto -20px;height:60px;pointer-events:none}
+.garland-dot{
+  width:10px;height:10px;border-radius:50%;display:inline-block;margin:0 10px;opacity:0;animation:twinkle .8s ease-in-out infinite;
+}
+@keyframes twinkle{
+  0%{transform:translateY(0);opacity:0}
+  20%{opacity:1;transform:translateY(-6px)}
+  100%{opacity:0;transform:translateY(0)}
+}
+@keyframes popIn {
+  0%{transform:scale(.6) translateY(8px);opacity:0}
+  60%{transform:scale(1.05) translateY(-6px);opacity:1}
+  100%{transform:scale(1) translateY(0);opacity:1}
+}
+
+/* hint + footer */
+.hint{color:var(--muted);font-size:.92rem;text-align:center;margin-top:6px}
+.footer{max-width:1100px;margin:28px auto;text-align:center;color:var(--muted);z-index:2;padding:18px}
+
+/* responsive */
+@media(max-width:900px){
+  .main{grid-template-columns:1fr;padding:0 14px}
+  .title{font-size:2rem}
+  #wandering-area{height:120px}
+}
